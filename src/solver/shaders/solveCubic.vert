@@ -83,7 +83,7 @@ void main() {
     v_discriminant = discriminant;
 
     // Compress discriminant range with sqrt for more reasonable radius variation
-    v_radius = u_radiusScale * im / sqrt(abs(discriminant));
+    v_radius = u_radiusScale * im / pow(abs(discriminant),0.333);
 
     gl_Position = vec4(0.0);
 }

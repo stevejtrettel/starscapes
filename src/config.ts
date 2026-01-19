@@ -16,7 +16,7 @@ export const CONFIG = {
   // Disk rendering
   // For cubics: radius = RADIUS_SCALE * im / sqrt(|Δ|)
   // For quadratics: radius = RADIUS_SCALE * im / |Δ|
-  RADIUS_SCALE: 10, // Increased for cubic discriminant range
+  RADIUS_SCALE: 0.065, // Increased for cubic discriminant range
 
   // Camera defaults
   CAMERA: {
