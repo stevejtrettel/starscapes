@@ -5,18 +5,18 @@ export const CONFIG = {
   INITIAL_POLYNOMIAL_COUNT: 10_000,
 
   // Maximum polynomials supported
-  MAX_POLYNOMIAL_COUNT: 1_000_000,
+  MAX_POLYNOMIAL_COUNT: 10_000_000,
 
   // Coefficient range for integer grid family
   COEFFICIENT_RANGE: {
-    MIN: -50,
-    MAX: 50,
+    MIN: -100,
+    MAX: 100,
   },
 
   // Disk rendering
   // For cubics: radius = RADIUS_SCALE * im / sqrt(|Δ|)
   // For quadratics: radius = RADIUS_SCALE * im / |Δ|
-  RADIUS_SCALE: 10,
+  RADIUS_SCALE: 0.2,
 
   // Camera defaults
   CAMERA: {

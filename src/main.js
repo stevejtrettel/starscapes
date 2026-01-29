@@ -24,7 +24,16 @@ function main() {
   // Create components
   const diskRenderer = new DiskRenderer(gl);
   const solver = new CubicSolver(gl);
-  const family = new MonicCubicFamily();
+
+
+
+const family = new ParametricCubicFamily(
+  'Palindromic cubics',
+  2,
+  (j, k) => [j, k, k, j],
+  { skipZeroLeading: true },
+);
+
 
   // Generate coefficients
   const totalPolynomials = family.getTotalCount();
