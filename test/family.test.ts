@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { box, enumerateBox } from "../src/core/collections/box.ts";
 import { integerPolynomials, monicPolynomials } from "../src/core/family/lattice.ts";
-import { box, enumerateBox } from "../src/core/search/forward.ts";
 import { polyAt } from "../src/core/views.ts";
 
 function collect(degree: number, bound: number, batchCapacity?: number): string[] {

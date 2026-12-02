@@ -6,8 +6,9 @@
  * `root.poly` (facts stay named columns, never raw coefficient access).
  *
  * Hot-loop discipline (conventions.md, kernel dialect): ONE PolyCursor and
- * `degree` RootCursors exist per pass, advanced across the batch — never
- * allocated per polynomial. Every derived column is a MEMOIZED GETTER
+ * `degree` RootCursors exist per BATCH (drawPass.ts allocates them once per
+ * drawBatch call — thousands of polynomials), advanced across the batch —
+ * never allocated per polynomial. Every derived column is a MEMOIZED GETTER
  * computed on first read and invalidated when the cursor advances (a
  * generation counter — O(1) advance), so a picture never pays for an
  * invariant it doesn't read; a solid-ink print never computes a

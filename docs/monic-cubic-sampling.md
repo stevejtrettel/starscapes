@@ -176,7 +176,7 @@ root) handles this with q = 1 only — no changes needed.
 - `monicPolynomials({degree})` or reuse: the family is
   integerPolynomials' lattice with leading range pinned to [1, 1] — a
   one-line constructor.
-- `src/core/search/coneMonicCubic.ts`: the §1 slicing;
+- `src/core/collections/coneMonicCubics.ts`: the §1 slicing;
   emits ascending [d, c, b, 1] batches. Birth certificate: brute-force
   equivalence test on a small window (enumerate all |b|,|c|,|d| ≤ K,
   solve, filter to (W, ρ), compare sets), plus a no-duplicates test.

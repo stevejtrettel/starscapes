@@ -14,9 +14,10 @@
  * `fixed-ε` baseline (design.md: the nearness criterion is an experimental
  * surface).
  */
-import type { Collection } from "../collection.ts";
+
 import { integerPolynomials } from "../family/lattice.ts";
 import type { Window } from "../window.ts";
+import { type Collection, DEFAULT_BATCH_CAPACITY } from "./types.ts";
 
 export interface InverseSearch {
   readonly kind: "inverse";
@@ -78,7 +79,7 @@ export function harvestQuadratics(
   seedsX: number,
   seedsY: number,
   onBatch: (coeffs: Float64Array, count: number) => void,
-  batchCapacity = 4096,
+  batchCapacity = DEFAULT_BATCH_CAPACITY,
   /**
    * Dedupe set. Passing one in lets a caller split a view into row-slices
    * (via window subdivision) while deduping across the whole view — the

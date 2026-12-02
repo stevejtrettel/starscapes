@@ -1,16 +1,12 @@
 /**
- * The explorer camera: a window on ℂ, identical in meaning to the offline
- * View — center plus vertical extent, width following the viewport aspect.
- * Plain immutable data (it serializes straight into a saved recipe), with
- * pure functions for the two interactions.
+ * The explorer camera IS the offline View — one serializable core type
+ * (core/window.ts), so the explore → print handshake is copying a value,
+ * never translating one. This file adds the pure interaction functions.
  */
+import type { View } from "../core/window.ts";
+import type { ViewGesture } from "./gestures.ts";
 
-export interface Camera {
-  readonly centerRe: number;
-  readonly centerIm: number;
-  /** Vertical extent of the window in world units. */
-  readonly height: number;
-}
+export type Camera = View;
 
 /** World units per CSS pixel at the current viewport height. */
 export function worldPerPixel(camera: Camera, viewportH: number): number {
@@ -56,4 +52,21 @@ export function zoomAt(
     centerIm: anchor.im + (py - viewportH / 2) * w,
     height,
   };
+}
+
+/**
+ * Apply one normalized view gesture (gestures.ts): scale about the anchor
+ * as it was BEFORE the gesture, then translate. Zooming at the PRE-gesture
+ * anchor is what makes the pinch invariant exact — the world point under
+ * the fingers' previous midpoint lands exactly under their new midpoint
+ * (test/gestures.test.ts) — while wheel gestures (dx = dy = 0) reduce to
+ * plain zoomAt and drags (scale = 1) to plain pan.
+ */
+export function applyViewGesture(
+  camera: Camera, g: ViewGesture, viewportW: number, viewportH: number,
+): Camera {
+  const zoomed = g.scale === 1
+    ? camera
+    : zoomAt(camera, g.scale, g.aboutX, g.aboutY, viewportW, viewportH);
+  return g.dx === 0 && g.dy === 0 ? zoomed : pan(zoomed, g.dx, g.dy, viewportH);
 }

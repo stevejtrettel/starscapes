@@ -51,6 +51,13 @@
  * (y = 0 ⇒ radius 0); pictures of real roots want cap: Infinity plus a
  * δ = 0 law. The cap is applied INSIDE size() — a rule owns its cap fully —
  * NaN-safe for the Infinity·0 corner.
+ *
+ * Degree ≥ 4 trap, noted for the quartic work: at a MULTIPLE complex root
+ * |f′(z)| = 0, so a power law returns ∞ — dropped by the draw pass when
+ * uncapped, but a finite cap converts it to cap·y and DRAWS it at full cap
+ * size. Unreachable at degrees ≤ 3 (a repeated root of a real quadratic or
+ * cubic is real, where the cap gives radius 0); decide the intended
+ * behavior when repeated complex pairs first exist.
  */
 import type { RootRow } from "./rows.ts";
 

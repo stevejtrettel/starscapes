@@ -8,10 +8,10 @@
  * demo; print calls picture(view) once, live calls it per camera move.
  */
 
-import type { Collection } from "./collection.ts";
+import type { Collection } from "./collections/types.ts";
 import type { ColoringRule } from "./coloring.ts";
 import type { PolyRow, RootRow } from "./rows.ts";
-import type { Window } from "./window.ts";
+import { type View, type Window, windowOf } from "./window.ts";
 
 /**
  * Emit one dot at a root. Five scalars (settled 2026-07-06): zero
@@ -45,3 +45,18 @@ export interface ViewInfo {
 }
 
 export type Picture = (view: ViewInfo) => Scene;
+
+/**
+ * Build the ViewInfo a Picture sees, from the serializable view and the
+ * output's pixel dimensions (live: CSS px; print: image px — never
+ * supersampled). The single transcription of the window / worldPerPixel
+ * geometry, shared by print (pipeline/render.ts) and live
+ * (live/runRenderLoop.ts).
+ */
+export function viewInfoFor(view: View, outputW: number, outputH: number): ViewInfo {
+  return {
+    window: windowOf(view, outputW / outputH),
+    worldPerPixel: view.height / outputH,
+    height: view.height,
+  };
+}

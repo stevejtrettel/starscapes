@@ -1,9 +1,18 @@
-im # Starscapes — Architecture Specification
+# Starscapes — Architecture Specification (ATTIC — SUPERSEDED)
 
-*Companion to [design.md](design.md), which records goals, decisions, and
-rejected alternatives. This document is the technical spec: modules, data
-formats, protocols, and execution paths. Where design.md says "why," this
-says "what, exactly." Sections marked ⚠ contain decisions made while
+*Archived 2026-07-14. This was a pre-build draft and the code diverged from
+it in load-bearing ways: coefficients are ASCENDING (its §3.1 says
+descending — conventions.md and the code are the authority), and the
+`engine/` / `march/` module layout, `.cloud`/`.acc` formats, invariant
+registry, and Style/Filter contracts described here were never built or were
+replaced by the collection model ([design.md](../design.md), Level 3). Kept
+only as reference for ideas not yet realized (Aberth–Ehrlich details, worker
+sharding, tiling, march mode). Do not trust any specific contract in here.*
+
+*Original preamble: companion to design.md, which records goals, decisions,
+and rejected alternatives. This document is the technical spec: modules,
+data formats, protocols, and execution paths. Where design.md says "why,"
+this says "what, exactly." Sections marked ⚠ contain decisions made while
 drafting that need review.*
 
 ---

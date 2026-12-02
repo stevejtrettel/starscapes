@@ -11,8 +11,7 @@
  * Instance layout, interleaved Float32 ×6: [x, y, radiusWorld, r, g, b].
  */
 import type { Camera } from "../camera.ts";
-
-export const FLOATS_PER_INSTANCE = 6;
+import { FLOATS_PER_INSTANCE } from "../protocol.ts";
 
 const VERT = `#version 300 es
 layout(location=0) in vec2 corner;        // unit quad, per vertex

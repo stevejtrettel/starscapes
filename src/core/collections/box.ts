@@ -8,8 +8,8 @@
  * `onBatch(coeffs, count)` with stride degree + 1, valid for the duration
  * of the callback only.
  */
-import type { Collection } from "../collection.ts";
 import type { Family } from "../family/types.ts";
+import { type Collection, DEFAULT_BATCH_CAPACITY } from "./types.ts";
 
 export interface BoxSearch {
   readonly kind: "box";
@@ -23,8 +23,6 @@ export function box(bound: number): BoxSearch {
   }
   return { kind: "box", bound };
 }
-
-export const DEFAULT_BATCH_CAPACITY = 4096;
 
 /** Enumerate family ∩ box. Returns the total number of polynomials emitted. */
 export function enumerateBox(

@@ -134,7 +134,7 @@ implementation.
 ## E5 — The cone removes the wall
 **2026-07-04 · `scripts/experiments/zoom-depth-cone.ts`**
 
-**Question.** Does view-cone enumeration (src/core/search/cone.ts —
+**Question.** Does view-cone enumeration (src/core/collections/coneQuadratics.ts —
 work ∝ population, no seeds/rays/tube) deliver full demanded depth at all
 E4 zoom levels in live-viable time?
 

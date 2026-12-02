@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { coneMonicCubics } from "../src/core/search/coneMonicCubic.ts";
+import { coneMonicCubics } from "../src/core/collections/coneMonicCubics.ts";
 import { solveCubicBatch } from "../src/core/solve/cubic.ts";
 import { allocRootSlots } from "../src/core/solve/types.ts";
 

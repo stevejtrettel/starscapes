@@ -1,9 +1,13 @@
 /**
  * View-cone enumeration (quadratics): the exact population
  *
- *   Φ_cone(aMax, W) = { ax² + bx + c : 1 ≤ a ≤ aMax, some root in window W }
+ *   Φ_cone(aMax, W) = { ax² + bx + c : 1 ≤ a ≤ aMax, a COMPLEX root in W }
  *
- * enumerated directly, with no rays, seeds, or tubes. A quadratic with UHP
+ * enumerated directly, with no rays, seeds, or tubes. Complex root is part
+ * of the contract, not an accident: the parameterization below produces
+ * c ≥ a·s², i.e. disc ≤ 0 — a quadratic with distinct real roots in a
+ * window touching ℝ is NOT a member (the UHP pictures never miss it; a
+ * real-root picture needs its own collection). A quadratic with UHP
  * root s + iy has coefficients exactly a·(1, −2s, s² + y²), so for each
  * integer a the real part pins b (s = −b/2a) and the height range then pins
  * c (c = a(s² + y²)). Work scales with the population found plus rounding
@@ -17,9 +21,11 @@
  * by the style's maximum dot radius so dots centered just outside the view
  * still get drawn.
  */
-import { type Collection, DUST_FACTOR } from "../collection.ts";
+
 import { integerPolynomials } from "../family/lattice.ts";
 import { fattenWindow, type Window } from "../window.ts";
+import { type Collection, DEFAULT_BATCH_CAPACITY } from "./types.ts";
+import { DUST_FACTOR } from "./visibility.ts";
 
 const EPS = 1e-9;
 
@@ -34,7 +40,7 @@ export function coneQuadratics(
   aFrom: number,
   aTo: number,
   onBatch: (coeffs: Float64Array, count: number) => void,
-  batchCapacity = 4096,
+  batchCapacity = DEFAULT_BATCH_CAPACITY,
 ): number {
   const sLo = window.left;
   const sHi = window.left + window.worldW;
@@ -104,8 +110,9 @@ export function visibleDepthQuadratics(c: number, worldPerPixel: number): number
 
 /**
  * The backward collection for integer quadratics: Φ_cone(W, A) — every
- * integer quadratic with a root in the (pad-fattened) window and leading
- * coefficient ≤ aMax. The cutoffs are plain values the demo computes: aMax
+ * integer quadratic with a complex root in the (pad-fattened) window and
+ * leading coefficient ≤ aMax (see the file comment: real-root-only members
+ * are outside the contract). The cutoffs are plain values the demo computes: aMax
  * from a depth law (visibleDepthQuadratics for visibility) and pad from the
  * largest escaping dot (c/2 at a = 1 for the classic law), both visible in
  * the sentence.

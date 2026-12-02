@@ -6,20 +6,13 @@
  * call this directly for raw buffers.
  */
 import type { ColoringRule } from "../core/coloring.ts";
-import { drawBatch } from "../core/drawPass.ts";
-import type { Picture } from "../core/scene.ts";
-import { DEFAULT_BATCH_CAPACITY } from "../core/search/forward.ts";
-import { solveCubicBatch } from "../core/solve/cubic.ts";
-import { solveQuadraticBatch } from "../core/solve/quadratic.ts";
-import { allocRootSlots } from "../core/solve/types.ts";
+import { runScene } from "../core/drawPass.ts";
+import { type Picture, viewInfoFor } from "../core/scene.ts";
+import type { View } from "../core/window.ts";
 import { createRaster, depositDisk, develop, type Raster } from "../render/raster.ts";
 
-export interface View {
-  /** Center of the window in ℂ. */
-  center: readonly [number, number];
-  /** Vertical extent of the window in world units; width follows the image aspect. */
-  height: number;
-}
+/** The serializable camera (core/window.ts) — one type for live and print. */
+export type { View };
 
 export interface ImageSpec {
   width: number;
@@ -67,33 +60,16 @@ export function render(view: View, image: ImageSpec, picture: Picture): RenderRe
   const ss = image.supersample ?? 2;
   const raster: Raster = createRaster(width, imgHeight, image.compositing, ss);
 
+  const info = viewInfoFor(view, width, imgHeight);
   // World window → supersampled pixel coordinates.
-  const worldH = view.height;
-  const worldW = worldH * (width / imgHeight);
-  const left = view.center[0] - worldW / 2;
-  const top = view.center[1] + worldH / 2;
-  const pxPerWorld = (imgHeight * ss) / worldH;
+  const { left, top } = info.window;
+  const pxPerWorld = (imgHeight * ss) / view.height;
 
-  const scene = picture({
-    window: { left, top, worldW, worldH },
-    worldPerPixel: worldH / imgHeight,
-    height: worldH,
-  });
-  const degree = scene.collection.family.degree;
-
-  const slots = allocRootSlots(DEFAULT_BATCH_CAPACITY, degree);
-  let roots = 0;
+  const scene = picture(info);
   let drawn = 0;
-
-  const polynomials = scene.collection.collect((coeffs, count) => {
-    if (degree === 2) solveQuadraticBatch(coeffs, count, slots);
-    else if (degree === 3) solveCubicBatch(coeffs, count, slots);
-    else throw new Error(`no solver for degree ${degree} yet`);
-
-    roots += drawBatch(coeffs, count, degree, slots, scene.draw, (re, im, rWorld, r, g, b) => {
-      depositDisk(raster, (re - left) * pxPerWorld, (top - im) * pxPerWorld, rWorld * pxPerWorld, r, g, b);
-      drawn++;
-    });
+  const { polynomials, roots } = runScene(scene, (re, im, rWorld, r, g, b) => {
+    depositDisk(raster, (re - left) * pxPerWorld, (top - im) * pxPerWorld, rWorld * pxPerWorld, r, g, b);
+    drawn++;
   });
 
   const legend = scene.legend ? legendOf(scene.legend) : undefined;

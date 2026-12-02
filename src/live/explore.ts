@@ -14,7 +14,7 @@
  * import.meta.url), { type: "module" })`).
  */
 import type { Camera } from "./camera.ts";
-import { createDiskRenderer, FLOATS_PER_INSTANCE } from "./gl/disks.ts";
+import { createDiskRenderer } from "./gl/disks.ts";
 import { hudReadout } from "./hud.ts";
 import { attachPanZoom } from "./panZoom.ts";
 import { createRenderService } from "./renderService.ts";
@@ -52,9 +52,6 @@ export function explore(opts: ExploreOptions): void {
 
   const service = createRenderService(opts.spawn, {
     onChunk(instances, count, first, anchorRe, anchorIm) {
-      if (count * FLOATS_PER_INSTANCE > instances.length) {
-        throw new Error("chunk shorter than its count");
-      }
       if (first) renderer.begin(anchorRe, anchorIm); // swap to the new view's data
       renderer.append(instances, count);
       repaint = true;

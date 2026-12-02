@@ -3,7 +3,7 @@
  * visibility depth, the classic hyperbolic law at the E9 constant-ink zoom
  * scale, upper-half-plane roots in the house ink.
  */
-import { constantInkScaleQuadratic, viewConeQuadratics, visibleDepthQuadratics } from "../../src/core/search/cone.ts";
+import { constantInkScaleQuadratic, viewConeQuadratics, visibleDepthQuadratics } from "../../src/core/collections/coneQuadratics.ts";
 import { classic } from "../../src/core/sizing.ts";
 import { explore } from "../../src/live/explore.ts";
 

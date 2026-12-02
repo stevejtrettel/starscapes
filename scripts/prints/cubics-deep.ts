@@ -6,8 +6,8 @@
  * irreducible cut.
  */
 
+import { forwardBox } from "../../src/core/collections/box.ts";
 import { integerPolynomials } from "../../src/core/family/lattice.ts";
-import { forwardBox } from "../../src/core/search/forward.ts";
 import { discLaw } from "../../src/core/sizing.ts";
 import { print } from "../../src/pipeline/print.ts";
 
@@ -21,7 +21,7 @@ for (const irreducibleCut of [false, true]) {
   const name = irreducibleCut ? "irreducible" : "all";
   console.log(`cubics-deep (${name}):`);
   print(`cubics-deep-${name}`, {
-    view: { center: [0, 1.0], height: 2.4 },
+    view: { centerRe: 0, centerIm: 1.0, height: 2.4 },
     image: { width: SIZE, compositing: "opaque" },
     picture: () => ({
       collection: forwardBox(integerPolynomials({ degree: 3 }), BOUND),

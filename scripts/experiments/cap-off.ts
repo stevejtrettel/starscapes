@@ -5,9 +5,9 @@
  * Usage: node cap-off.ts [W_PX]
  */
 
+import { viewConeMonicCubics, visibleReachMonicCubics } from "../../src/core/collections/coneMonicCubics.ts";
+import { viewConeQuadratics, visibleDepthQuadratics } from "../../src/core/collections/coneQuadratics.ts";
 import type { Picture } from "../../src/core/scene.ts";
-import { viewConeQuadratics, visibleDepthQuadratics } from "../../src/core/search/cone.ts";
-import { viewConeMonicCubics, visibleReachMonicCubics } from "../../src/core/search/coneMonicCubic.ts";
 import { classic, discLaw } from "../../src/core/sizing.ts";
 import { writePng } from "../../src/offline/png.ts";
 import { render, type View } from "../../src/pipeline/render.ts";
@@ -32,7 +32,7 @@ interface Case {
 const CASES: Case[] = [
   {
     name: "quad-classic-0.035",
-    view: { center: [0, 1.1], height: 2.6 },
+    view: { centerRe: 0, centerIm: 1.1, height: 2.6 },
     pictureAt: (cap) => (view) => {
       const law = classic(0.035, { cap });
       return {
@@ -52,7 +52,7 @@ const CASES: Case[] = [
   },
   {
     name: "cubic-disc4-0.03",
-    view: { center: [0, 1.0], height: 2.4 },
+    view: { centerRe: 0, centerIm: 1.0, height: 2.4 },
     pictureAt: (cap) => (view) => {
       const law = discLaw({ alpha: 0.25, beta: 0, c: 0.03, degree: 3, cap });
       return {

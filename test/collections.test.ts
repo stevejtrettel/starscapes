@@ -6,16 +6,16 @@
  * f′-form constant round trip they replaced).
  */
 import { describe, expect, it } from "vitest";
-import type { BatchSink } from "../src/core/collection.ts";
-import { integerPolynomials } from "../src/core/family/lattice.ts";
-import { coneQuadratics, viewConeQuadratics, visibleDepthQuadratics } from "../src/core/search/cone.ts";
+import { box, enumerateBox, forwardBox } from "../src/core/collections/box.ts";
 import {
   coneMonicCubics,
   viewConeMonicCubics,
   visibleReachMonicCubics,
-} from "../src/core/search/coneMonicCubic.ts";
-import { box, enumerateBox, forwardBox } from "../src/core/search/forward.ts";
-import { harvestQuadratics, inverse, inverseQuadratics } from "../src/core/search/inverse.ts";
+} from "../src/core/collections/coneMonicCubics.ts";
+import { coneQuadratics, viewConeQuadratics, visibleDepthQuadratics } from "../src/core/collections/coneQuadratics.ts";
+import { harvestQuadratics, inverse, inverseQuadratics } from "../src/core/collections/inverseQuadratics.ts";
+import type { BatchSink } from "../src/core/collections/types.ts";
+import { integerPolynomials } from "../src/core/family/lattice.ts";
 import { fattenWindow } from "../src/core/window.ts";
 
 /** Collect an enumeration as sorted coefficient-tuple keys. */

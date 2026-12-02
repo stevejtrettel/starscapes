@@ -2,8 +2,9 @@
  * E13: monic cubic cone across a zoom ladder at FIXED size scale —
  * testing docs/monic-cubic-sampling.md's convergence claims (§4).
  */
+
+import { coneMonicCubics } from "../../src/core/collections/coneMonicCubics.ts";
 import { discriminant } from "../../src/core/invariants.ts";
-import { coneMonicCubics } from "../../src/core/search/coneMonicCubic.ts";
 import { solveCubicBatch } from "../../src/core/solve/cubic.ts";
 import { allocRootSlots } from "../../src/core/solve/types.ts";
 

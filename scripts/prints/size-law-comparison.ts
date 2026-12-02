@@ -4,8 +4,8 @@
  * only the size law varies.
  */
 
+import { forwardBox } from "../../src/core/collections/box.ts";
 import { integerPolynomials } from "../../src/core/family/lattice.ts";
-import { forwardBox } from "../../src/core/search/forward.ts";
 import { classic, discLaw, type SizingRule } from "../../src/core/sizing.ts";
 import { print } from "../../src/pipeline/print.ts";
 
@@ -34,7 +34,7 @@ const laws: Array<{ name: string; law: SizingRule }> = [
 for (const { name, law } of laws) {
   console.log(`size-law-${name}:`);
   print(`size-law-${name}`, {
-    view: { center: [0, 1.1], height: 2.6 },
+    view: { centerRe: 0, centerIm: 1.1, height: 2.6 },
     image: { width: 900, compositing: "opaque" },
     picture: () => ({
       collection: forwardBox(integerPolynomials({ degree: 2 }), 40),

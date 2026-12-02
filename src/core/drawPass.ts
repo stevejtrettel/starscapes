@@ -9,9 +9,11 @@
  * differ only in what `emit` does with a dot (deposit into a raster; append
  * to a GPU instance buffer).
  */
+import { DEFAULT_BATCH_CAPACITY } from "./collections/types.ts";
 import { PolyCursor } from "./rows.ts";
 import type { Dot, Scene } from "./scene.ts";
-import type { RootSlots } from "./solve/types.ts";
+import { solverFor } from "./solve/dispatch.ts";
+import { allocRootSlots, type RootSlots } from "./solve/types.ts";
 
 export type DotSink = (
   re: number, im: number, rWorld: number,
@@ -41,4 +43,31 @@ export function drawBatch(
     draw(cursor, dot);
   }
   return roots;
+}
+
+/**
+ * Run a whole scene: collect → solve → draw, emitting every surviving dot.
+ * The single transcription of the full pass, shared by the print renderer
+ * (pipeline/render.ts) and the live worker (live/runRenderLoop.ts) —
+ * consumers differ only in what `emit` does with a dot (deposit into a
+ * raster; append to an instance chunk).
+ */
+export function runScene(scene: Scene, emit: DotSink): { polynomials: number; roots: number } {
+  const degree = scene.collection.family.degree;
+  const solve = solverFor(degree);
+  const slots = allocRootSlots(DEFAULT_BATCH_CAPACITY, degree);
+  let roots = 0;
+  const polynomials = scene.collection.collect((coeffs, count) => {
+    if (count > DEFAULT_BATCH_CAPACITY) {
+      // Out-of-bounds typed-array writes are SILENT in JS: an oversized
+      // batch would corrupt the picture, not crash. Refuse loudly instead.
+      throw new Error(
+        `${scene.collection.describe()}: batch of ${count} exceeds ` +
+          `DEFAULT_BATCH_CAPACITY = ${DEFAULT_BATCH_CAPACITY} (collections/types.ts)`,
+      );
+    }
+    solve(coeffs, count, slots);
+    roots += drawBatch(coeffs, count, degree, slots, scene.draw, emit);
+  });
+  return { polynomials, roots };
 }

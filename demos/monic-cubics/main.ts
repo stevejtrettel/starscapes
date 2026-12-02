@@ -8,7 +8,7 @@ import {
   constantInkScaleMonicCubic,
   viewConeMonicCubics,
   visibleReachMonicCubics,
-} from "../../src/core/search/coneMonicCubic.ts";
+} from "../../src/core/collections/coneMonicCubics.ts";
 import { discLaw } from "../../src/core/sizing.ts";
 import { explore } from "../../src/live/explore.ts";
 

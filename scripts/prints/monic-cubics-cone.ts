@@ -16,7 +16,7 @@
  * comparison prints always did.
  */
 
-import { viewConeMonicCubics, visibleReachMonicCubics } from "../../src/core/search/coneMonicCubic.ts";
+import { viewConeMonicCubics, visibleReachMonicCubics } from "../../src/core/collections/coneMonicCubics.ts";
 import { classic, discLaw, type SizingRule } from "../../src/core/sizing.ts";
 import { print } from "../../src/pipeline/print.ts";
 
@@ -36,7 +36,7 @@ const law = laws[SIZING];
 
 console.log(`monic-cubics-cone: ${W_PX}x${H_PX}px, c = ${C_SZ}, ${SIZING}, R = ${DUST_R}`);
 print(`monic-cubics-cone-${DUST_R}-${C_SZ}-${SIZING}-${W_PX}x${H_PX}`, {
-  view: { center: [0, 1.0], height: 2.4 },
+  view: { centerRe: 0, centerIm: 1.0, height: 2.4 },
   image: { width: W_PX, height: H_PX, compositing: "opaque" },
   picture: (view) => ({
     collection: viewConeMonicCubics({

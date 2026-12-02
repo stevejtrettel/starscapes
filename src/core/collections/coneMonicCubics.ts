@@ -12,9 +12,11 @@
  * member is not. Completeness argument: doc §1. No duplicates: d-ranges
  * from the ≤ 2 valid s-intervals are merged before emission.
  */
-import { type Collection, DUST_FACTOR } from "../collection.ts";
+
 import { monicPolynomials } from "../family/lattice.ts";
 import { fattenWindow, type Window } from "../window.ts";
+import { type Collection, DEFAULT_BATCH_CAPACITY } from "./types.ts";
+import { DUST_FACTOR } from "./visibility.ts";
 
 const EPS = 1e-9;
 
@@ -24,7 +26,7 @@ export function coneMonicCubics(
   window: Window,
   rho: number,
   onBatch: (coeffs: Float64Array, count: number) => void,
-  batchCapacity = 4096,
+  batchCapacity = DEFAULT_BATCH_CAPACITY,
 ): number {
   const s0 = window.left;
   const s1 = window.left + window.worldW;

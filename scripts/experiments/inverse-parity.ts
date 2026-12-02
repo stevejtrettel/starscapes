@@ -6,10 +6,10 @@
  * rate — design.md, inverse sampler mathematics), and renders both images.
  */
 
-import type { Collection } from "../../src/core/collection.ts";
+import { box, enumerateBox, forwardBox } from "../../src/core/collections/box.ts";
+import { harvestQuadratics, inverse, inverseQuadratics } from "../../src/core/collections/inverseQuadratics.ts";
+import type { Collection } from "../../src/core/collections/types.ts";
 import { integerPolynomials } from "../../src/core/family/lattice.ts";
-import { box, enumerateBox, forwardBox } from "../../src/core/search/forward.ts";
-import { harvestQuadratics, inverse, inverseQuadratics } from "../../src/core/search/inverse.ts";
 import { classic } from "../../src/core/sizing.ts";
 import { writePng } from "../../src/offline/png.ts";
 import { render } from "../../src/pipeline/render.ts";
@@ -19,10 +19,10 @@ const A_MAX = 40;
 const EPSILON = 0.04;
 const SIZE = 800;
 
-const view = { center: [0, 1.1] as const, height: 2.6 };
+const view = { centerRe: 0, centerIm: 1.1, height: 2.6 };
 const worldW = view.height; // square image
-const left = view.center[0] - worldW / 2;
-const top = view.center[1] + view.height / 2;
+const left = view.centerRe - worldW / 2;
+const top = view.centerIm + view.height / 2;
 const window = { left, top, worldW, worldH: view.height };
 
 const inWindow = (re: number, im: number) =>
@@ -69,7 +69,7 @@ for (const [key, absDisc] of gt) {
 missedDiscs.sort((p, q) => p - q);
 const pct = (n: number, d: number) => `${((100 * n) / d).toFixed(2)}%`;
 
-console.log(`window: center ${view.center}, height ${view.height} — ε=${EPSILON}, aMax=${A_MAX}, seeds ${SIZE}²`);
+console.log(`window: center ${view.centerRe} + ${view.centerIm}i, height ${view.height} — ε=${EPSILON}, aMax=${A_MAX}, seeds ${SIZE}²`);
 console.log(`ground truth (box ${BOUND}, root in window): ${gt.size}`);
 console.log(`harvested: ${hv.size} in ${harvestMs.toFixed(0)} ms (${beyondBox} beyond the box — unreachable by forward search)`);
 console.log(`coverage: ${both}/${gt.size} = ${pct(both, gt.size)} of ground truth found`);
@@ -90,7 +90,7 @@ const collections: Array<[string, (w: typeof window) => Collection]> = [
 ];
 for (const [name, collectionFor] of collections) {
   const result = render(
-    { center: [...view.center], height: view.height },
+    { ...view },
     { width: SIZE, compositing: "opaque" },
     (v) => ({
       collection: collectionFor(v.window),

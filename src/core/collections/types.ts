@@ -11,18 +11,20 @@
  * depth-law function when the cutoff is visibility), never a law handed to
  * search.
  */
-import type { Family } from "./family/types.ts";
+import type { Family } from "../family/types.ts";
 
 /** Kernel-dialect sink: reused coefficient batches, stride degree + 1,
- *  valid only for the duration of the callback. */
+ *  valid only for the duration of the callback. `count` never exceeds
+ *  DEFAULT_BATCH_CAPACITY unless the enumerator was explicitly built with a
+ *  larger capacity — consumers size their RootSlots against this contract
+ *  (and the shared pass asserts it: out-of-bounds typed-array writes are
+ *  SILENT in JS, so an oversized batch would corrupt pictures, not crash). */
 export type BatchSink = (coeffs: Float64Array, count: number) => void;
 
-/**
- * The ×3 visibility dust: march to 3·A_visible so sub-pixel texture
- * survives (labeled heuristic, live-sampling.md §2). Shared by every
- * backward depth-law derivation.
- */
-export const DUST_FACTOR = 3;
+/** The one batch size: every enumerator's default capacity, every
+ *  consumer's RootSlots allocation. */
+export const DEFAULT_BATCH_CAPACITY = 4096;
+
 
 /**
  * A finite bag of polynomials, bound to whatever cutoffs define it.

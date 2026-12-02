@@ -8,11 +8,11 @@
  * drawn, opaque compositing, 2× supersampling.
  */
 
-import { constantInkScaleQuadratic, viewConeQuadratics, visibleDepthQuadratics } from "../../src/core/search/cone.ts";
+import { constantInkScaleQuadratic, viewConeQuadratics, visibleDepthQuadratics } from "../../src/core/collections/coneQuadratics.ts";
 import { classic } from "../../src/core/sizing.ts";
 import { print } from "../../src/pipeline/print.ts";
 
-const VIEW = { center: [0.6, 0.8] as const, height: 0.15 };
+const VIEW = { centerRe: 0.6, centerIm: 0.8, height: 0.15 };
 const SIZE = 3600; // square print, px
 const C0 = 0.035;
 const HOME_HEIGHT = 2.6;

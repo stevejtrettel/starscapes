@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { harvestQuadratics, inverse } from "../src/core/search/inverse.ts";
+import { harvestQuadratics, inverse } from "../src/core/collections/inverseQuadratics.ts";
 
 function collect(
   aMax: number, epsilon: number,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { coneQuadratics } from "../src/core/search/cone.ts";
+import { coneQuadratics } from "../src/core/collections/coneQuadratics.ts";
 
 const WINDOW = { left: -0.15, top: 1.15, worldW: 0.3, worldH: 0.3 }; // around i
 

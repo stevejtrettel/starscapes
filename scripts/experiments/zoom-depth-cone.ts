@@ -2,7 +2,7 @@
  * E5: E4's zoom ladder, view-cone enumeration, no ceiling. See
  * docs/experiments.md for the prediction.
  */
-import { coneQuadratics } from "../../src/core/search/cone.ts";
+import { coneQuadratics } from "../../src/core/collections/coneQuadratics.ts";
 
 const Z0 = { re: 0.318, im: 0.842 };
 const VIEWPORT = 600;

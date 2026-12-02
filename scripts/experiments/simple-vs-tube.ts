@@ -5,11 +5,11 @@
  * docs/experiments.md.
  */
 
+import { box, enumerateBox } from "../../src/core/collections/box.ts";
+import { coneQuadratics } from "../../src/core/collections/coneQuadratics.ts";
+import { harvestQuadratics, inverse } from "../../src/core/collections/inverseQuadratics.ts";
 import { integerPolynomials } from "../../src/core/family/lattice.ts";
 import { discriminant } from "../../src/core/invariants.ts";
-import { coneQuadratics } from "../../src/core/search/cone.ts";
-import { box, enumerateBox } from "../../src/core/search/forward.ts";
-import { harvestQuadratics, inverse } from "../../src/core/search/inverse.ts";
 import { solveQuadraticBatch } from "../../src/core/solve/quadratic.ts";
 import { allocRootSlots } from "../../src/core/solve/types.ts";
 import { writePng } from "../../src/offline/png.ts";

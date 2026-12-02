@@ -5,7 +5,7 @@
  * undersampling fills in.
  */
 
-import { inverse, inverseQuadratics } from "../../src/core/search/inverse.ts";
+import { inverse, inverseQuadratics } from "../../src/core/collections/inverseQuadratics.ts";
 import { classic } from "../../src/core/sizing.ts";
 import { print } from "../../src/pipeline/print.ts";
 
@@ -21,7 +21,7 @@ const search = inverse({
 
 console.log("uniform-visual:");
 print("uniform-visual", {
-  view: { center: [0, 1.1], height: 2.6 },
+  view: { centerRe: 0, centerIm: 1.1, height: 2.6 },
   image: { width: SIZE, compositing: "opaque" },
   picture: (view) => ({
     collection: inverseQuadratics(search, view.window, SIZE, SIZE),

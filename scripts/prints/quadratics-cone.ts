@@ -10,7 +10,7 @@
  * uniform-law depth derivation is queued design work).
  */
 
-import { viewConeQuadratics, visibleDepthQuadratics } from "../../src/core/search/cone.ts";
+import { viewConeQuadratics, visibleDepthQuadratics } from "../../src/core/collections/coneQuadratics.ts";
 import { classic, uniform } from "../../src/core/sizing.ts";
 import { print } from "../../src/pipeline/print.ts";
 
@@ -23,7 +23,7 @@ const law = SIZING === "std" ? classic(C_SZ) : uniform(C_SZ);
 
 console.log(`quadratics-cone: ${W_PX}x${H_PX}px, c = ${C_SZ}, ${SIZING}`);
 print(`quadratics-cone-${C_SZ}-${SIZING}-${W_PX}x${H_PX}`, {
-  view: { center: [0, 1.1], height: 2.6 },
+  view: { centerRe: 0, centerIm: 1.1, height: 2.6 },
   image: { width: W_PX, height: H_PX, compositing: "opaque" },
   picture: (view) => ({
     collection: viewConeQuadratics({

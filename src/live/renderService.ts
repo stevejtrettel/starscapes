@@ -8,13 +8,14 @@
  * the one form Vite's static analysis bundles correctly in dev AND build.
  */
 import type { Camera } from "./camera.ts";
-import type { RenderRequest, WorkerMessage } from "./protocol.ts";
+import { FLOATS_PER_INSTANCE, type RenderRequest, type WorkerMessage } from "./protocol.ts";
 
 export interface RenderCallbacks {
   /**
    * First chunk of a generation arrives with `first: true` — swap buffers
    * then. Instance positions are relative to (anchorRe, anchorIm), the
-   * generation's view center (see protocol.ts).
+   * generation's view center (see protocol.ts). Chunks are validated
+   * against the protocol's instance layout before this is called.
    */
   onChunk(
     instances: Float32Array, count: number, first: boolean,
@@ -43,6 +44,12 @@ export function createRenderService(
     const msg = e.data;
     if (msg.generation !== generation) return; // stale job, drop
     if (msg.type === "chunk") {
+      if (msg.count * FLOATS_PER_INSTANCE > msg.instances.length) {
+        throw new Error(
+          `chunk shorter than its count: ${msg.count} instances need ` +
+            `${msg.count * FLOATS_PER_INSTANCE} floats, got ${msg.instances.length}`,
+        );
+      }
       const first = seenFirstOf !== generation;
       seenFirstOf = generation;
       callbacks.onChunk(msg.instances, msg.count, first, anchorRe, anchorIm);
@@ -59,7 +66,7 @@ export function createRenderService(
       const req: RenderRequest = {
         type: "render",
         generation,
-        view: { centerRe: camera.centerRe, centerIm: camera.centerIm, height: camera.height },
+        view: { ...camera }, // Camera = View: plain data, cloned as-is
         viewportW,
         viewportH,
         ...(params !== undefined ? { params } : {}),

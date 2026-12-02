@@ -3,7 +3,7 @@
  * prediction). Mirrors the live worker's parameters exactly; zooms into a
  * fixed point and records demanded vs delivered depth, harvest count, time.
  */
-import { harvestQuadratics, inverse } from "../../src/core/search/inverse.ts";
+import { harvestQuadratics, inverse } from "../../src/core/collections/inverseQuadratics.ts";
 
 const Z0 = { re: 0.318, im: 0.842 };
 const VIEWPORT = 600; // square; seeds at half resolution, as in the worker

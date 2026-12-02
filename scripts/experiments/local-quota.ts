@@ -3,8 +3,9 @@
  * worker exactly (two-pass margin harvest, per-cell quota with uniform
  * floor). See docs/experiments.md for the prediction.
  */
+
+import { coneQuadratics } from "../../src/core/collections/coneQuadratics.ts";
 import { discriminant } from "../../src/core/invariants.ts";
-import { coneQuadratics } from "../../src/core/search/cone.ts";
 import { solveQuadraticBatch } from "../../src/core/solve/quadratic.ts";
 import { allocRootSlots } from "../../src/core/solve/types.ts";
 import { ownsRoot, tileGrid } from "./tiling.ts";

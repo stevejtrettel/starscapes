@@ -9,8 +9,8 @@
  * Usage: node monic-cubics-galois.ts [DUST_R] [c] [W] [H]
  */
 
+import { viewConeMonicCubics, visibleReachMonicCubics } from "../../src/core/collections/coneMonicCubics.ts";
 import { byGaloisGroup } from "../../src/core/coloring.ts";
-import { viewConeMonicCubics, visibleReachMonicCubics } from "../../src/core/search/coneMonicCubic.ts";
 import { discLaw } from "../../src/core/sizing.ts";
 import { print } from "../../src/pipeline/print.ts";
 
@@ -25,7 +25,7 @@ const rgb = new Float64Array(3); // the author-owned scratch (scene.ts, Dot)
 
 console.log(`monic-cubics-galois: ${W_PX}x${H_PX}px, c = ${C_SZ}, R = ${DUST_R}`);
 print(`monic-cubics-galois-${DUST_R}-${C_SZ}-${W_PX}x${H_PX}`, {
-  view: { center: [0, 1.0], height: 2.4 },
+  view: { centerRe: 0, centerIm: 1.0, height: 2.4 },
   image: { width: W_PX, height: H_PX, compositing: "opaque" },
   picture: (view) => ({
     collection: viewConeMonicCubics({

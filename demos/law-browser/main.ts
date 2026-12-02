@@ -9,11 +9,11 @@
  * changes on a drag is only the law — comparison by construction).
  */
 
+import { viewConeQuadratics, visibleDepthQuadratics } from "../../src/core/collections/coneQuadratics.ts";
 import type { Scene, ViewInfo } from "../../src/core/scene.ts";
-import { viewConeQuadratics, visibleDepthQuadratics } from "../../src/core/search/cone.ts";
 import { powerLaw } from "../../src/core/sizing.ts";
 import type { Camera } from "../../src/live/camera.ts";
-import { createDiskRenderer, FLOATS_PER_INSTANCE } from "../../src/live/gl/disks.ts";
+import { createDiskRenderer } from "../../src/live/gl/disks.ts";
 import { hudReadout } from "../../src/live/hud.ts";
 import { attachPanZoom } from "../../src/live/panZoom.ts";
 import { createRenderService } from "../../src/live/renderService.ts";
@@ -78,9 +78,6 @@ if (typeof document === "undefined") {
     () => new Worker(new URL("./main.ts", import.meta.url), { type: "module" }),
     {
       onChunk(instances, count, first, anchorRe, anchorIm) {
-        if (count * FLOATS_PER_INSTANCE > instances.length) {
-          throw new Error("chunk shorter than its count");
-        }
         if (first) renderer.begin(anchorRe, anchorIm);
         renderer.append(instances, count);
         repaint = true;

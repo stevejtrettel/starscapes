@@ -12,10 +12,32 @@ const demoPages = Object.fromEntries(
     .filter(([, html]) => existsSync(html)),
 );
 
-export default defineConfig({
-  build: {
-    rollupOptions: {
-      input: { index: page("index.html"), ...demoPages },
-    },
-  },
-});
+// `npm run build <name>` (scripts/build.ts) builds ONE demo as a movable
+// archive: the demo folder becomes the Vite root, so dist/<name>/ holds
+// index.html plus all of its assets with ./-relative references — copy the
+// folder anywhere and it serves. The bare build keeps the whole-site
+// layout (landing page + demos sharing dist/assets/).
+const only = process.env.DEMO;
+if (only !== undefined && demoPages[only] === undefined) {
+  throw new Error(
+    `DEMO=${only}: no demos/${only}/index.html — have ${Object.keys(demoPages).join(", ")}`,
+  );
+}
+
+export default defineConfig(
+  only !== undefined
+    ? {
+        root: page(`demos/${only}`),
+        build: {
+          outDir: page(`dist/${only}`),
+          emptyOutDir: true,
+        },
+      }
+    : {
+        build: {
+          rollupOptions: {
+            input: { index: page("index.html"), ...demoPages },
+          },
+        },
+      },
+);
