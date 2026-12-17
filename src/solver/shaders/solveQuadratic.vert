@@ -32,7 +32,7 @@ void main() {
         float im = sqrt(-discriminant) / abs(twoA);
 
         v_root = vec2(re, im);
-        v_radius = u_radiusScale * im / abs(discriminant);
+        v_radius = u_radiusScale * abs(discriminant) / im;
         v_discriminant = discriminant;
     }
 

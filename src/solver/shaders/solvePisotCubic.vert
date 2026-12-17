@@ -65,6 +65,7 @@ void main() {
     float v = cbrt(-q / 2.0 - sqrtD);
 
     // Complex roots (upper half-plane):
+    // re, im are already in original cubic coordinates (shift applied)
     float shift = p1 / 3.0;
     float re = -(u + v) / 2.0 - shift;
     float im = abs(u - v) * sqrt(3.0) / 2.0;
@@ -72,18 +73,15 @@ void main() {
     if (im <= 0.0) {
         v_root = vec2(0.0);
         v_radius = 0.0;
-        v_discriminant = 0.0;
+        v_discriminant = 100.;
         gl_Position = vec4(0.0);
         return;
     }
 
     // Pisot filter: complex conjugate pair inside unit circle,
-    // real root > 1
-    float reActual = re + shift;  // undo depression shift
-    float modSq = reActual * reActual + im * im;
-    float realRoot = -p1 - 2.0 * reActual;
+    float modSq = re * re + im * im;
 
-    if (modSq >= 1.0 || realRoot <= 1.0) {
+    if (modSq >= 0.9999 ) {
         v_root = vec2(0.0);
         v_radius = 0.0;
         v_discriminant = 0.0;

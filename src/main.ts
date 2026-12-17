@@ -1,8 +1,8 @@
 import './style.css';
 import { createContext, resizeCanvasToDisplaySize } from './gl';
 import { DiskRenderer } from './render/diskRenderer';
-import { CubicSolver } from './solver/cubicSolver';
-import { MonicCubicFamily } from './families/monicCubic';
+import { QuadraticSolver } from './solver/quadraticSolver';
+import { IntegerQuadraticFamily } from './families/integerQuadratic';
 import { Camera } from './camera';
 import { CONFIG } from './config';
 
@@ -23,8 +23,8 @@ function main() {
 
   // Create components
   const diskRenderer = new DiskRenderer(gl);
-  const solver = new CubicSolver(gl);
-  const family = new MonicCubicFamily();
+  const solver = new QuadraticSolver(gl);
+  const family = new IntegerQuadraticFamily();
 
   // Generate coefficients
   const totalPolynomials = family.getTotalCount();
